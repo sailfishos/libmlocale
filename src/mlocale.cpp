@@ -4157,6 +4157,10 @@ void MLocale::setDataPaths(const QStringList &dataPaths)
         pathString.append(U_PATH_SEP_CHAR);
     }
 
+    // Keep the directory of ICU: some distributions install all ICU data there instead of in libicudata
+    static const QString icuDataDirectory = QString::fromLocal8Bit(u_getDataDirectory());
+    pathString.append(icuDataDirectory);
+
     u_setDataDirectory(qPrintable(pathString));
 #endif
 }
